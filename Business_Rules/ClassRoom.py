@@ -75,7 +75,7 @@ class Class_Room:
         return min(self.students, key=lambda student: student.get_average())
 
     def get_students_history(self) -> list[dict]:
-        return self._students_update
+        return self._students_update.copy()
 
     def _student_exists(self, student: Student) -> bool:
         return any(s.id == student.id for s in self.students)

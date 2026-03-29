@@ -58,7 +58,7 @@ class Student(Person):
         return (self.student_notes[0] + self.student_notes[1]) / 2
 
     def get_notes_history(self) -> list[dict]:
-        return self._student_notes_update
+        return self._student_notes_update.copy()
 
     def _check_valid_note(self, note: float) -> bool:
         return 0 <= note <= 10
