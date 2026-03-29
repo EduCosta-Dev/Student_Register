@@ -21,6 +21,9 @@ class Class_Room:
         if len(self.students) >= self._max_students:
             raise ValueError("Cannot add more students. Maximum capacity reached.")
 
+        if student.teacher.id != self.teacher.id:
+            raise ValueError("Student teacher must match the classroom teacher.")
+
         if self._student_exists(student):
             raise ValueError("Student with this ID already exists in the class.")
 
