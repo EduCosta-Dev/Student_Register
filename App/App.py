@@ -5,11 +5,13 @@ from Business_Rules.ClassRoom import Class_Room
 
 class App:
     def __init__(self):
-        self.teacher = Teacher(self._get_teacher_name())
+        self.teacher = None
         self.classroom = None
 
     def run(self):
         print("=== Student Register ===")
+
+        self.teacher = Teacher(name=self._get_teacher_name())
 
         quantity = self._get_students_quantity()
 
@@ -50,16 +52,22 @@ class App:
                 print("Entrada inválida. Digite um número inteiro.")
 
     def _create_student(self) -> Student:
-        name = self._get_student_name()
-        student = Student(name=name, teacher=self.teacher)
+        if self.teacher is None:
+            raise ValueError("Teacher not initialized.")
 
-        note1 = self._get_note("Digite a nota 1: ")
-        note2 = self._get_note("Digite a nota 2: ")
+        name, note1, note2 = self._get_student_data()
+        student = Student(name=name, teacher=self.teacher)
 
         student.add_note(note1)
         student.add_note(note2)
 
         return student
+
+    def _get_student_data(self) -> tuple[str, float, float]:
+        name = self._get_student_name()
+        note1 = self._get_note("Digite a nota 1: ")
+        note2 = self._get_note("Digite a nota 2: ")
+        return name, note1, note2
 
     def _get_student_name(self) -> str:
         while True:
