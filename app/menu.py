@@ -10,10 +10,10 @@ class Menu:
     def get_user_choice(self):
         while True:
             try:
-                choice = int(input("Enter your choice: "))
+                choice = int(input("Selecione uma opcao: "))
                 if 1 <= choice <= len(self.options):
                     return choice
                 else:
-                    print(f"Please enter a number between 1 and {len(self.options)}.")
+                    print(f"Por favor informe um numero entre 1 e {len(self.options)}.")
             except ValueError:
-                print("Invalid input. Please enter a number.")
+                print("Entrada invalida. Digite um numero.")

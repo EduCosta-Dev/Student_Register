@@ -1,19 +1,20 @@
 from datetime import datetime
 import uuid
-from .Student import Student
-from .Teacher import Teacher
+from .student import Student
+from .teacher import Teacher
 
 
-class Class_Room:
-    def __init__(self, name: str, teacher: Teacher):
+class ClassRoom:
+    def __init__(self, name: str, teacher: Teacher, max_students: int):
         if not name.strip():
             raise ValueError("Classroom name cannot be empty.")
+        if not 2 <= max_students <= 7:
+            raise ValueError("Classroom size must be between 2 and 7 students.")
 
         self.id = uuid.uuid4()
         self.name = name
         self.teacher = teacher
-        self._max_students = 7
-        self._min_students = 2
+        self._max_students = max_students
         self.students: list[Student] = []
         self._students_update: list[dict] = []
 
@@ -56,20 +57,20 @@ class Class_Room:
         self._students_update.append(update_record)
 
     def get_class_average(self) -> float:
-        if len(self.students) < self._min_students:
+        if len(self.students) < 2:
             raise ValueError("The class must have at least 2 students.")
 
         averages = [student.get_average() for student in self.students]
         return sum(averages) / len(averages)
 
     def get_highest_average_student(self) -> Student:
-        if len(self.students) < self._min_students:
+        if len(self.students) < 2:
             raise ValueError("The class must have at least 2 students.")
 
         return max(self.students, key=lambda student: student.get_average())
 
     def get_lowest_average_student(self) -> Student:
-        if len(self.students) < self._min_students:
+        if len(self.students) < 2:
             raise ValueError("The class must have at least 2 students.")
 
         return min(self.students, key=lambda student: student.get_average())

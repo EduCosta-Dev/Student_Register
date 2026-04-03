@@ -1,6 +1,6 @@
 from datetime import datetime
-from .Person import Person
-from .Teacher import Teacher
+from .person import Person
+from .teacher import Teacher
 
 
 class Student(Person):
